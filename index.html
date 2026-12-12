@@ -6,95 +6,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
 <title>Егор Кондратьев — обучение киберспорту: Dota 2 и CS2</title>
 <style>
-:root{--rad:#f1f1f1;--dire:#111;--ink:#0d0d0d;--gold:#a30a0a;--line:#0d0d0d;--paper:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font:17px/1.6 'Montserrat', sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3,.logo{font-weight:700;letter-spacing:0;line-height:1.12}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:var(--ink);color:#eee}
-.logo{font-size:1.2rem;text-decoration:none}
-nav ul{display:flex;gap:26px;list-style:none}
-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--gold)}
-#burger{display:none;background:none;border:1px solid #888;color:#eee;padding:6px 12px;font-size:1rem}
-/* hero: Radiant | Dire */
-.hero{position:relative;min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;background:var(--rad)}
-.bg{position:absolute;inset:0}
-.bgL{clip-path:polygon(0 0,58% 0,52% 100%,0 100%)}
-.bgL::before{content:"";position:absolute;inset:0;background:url(img/logo-dota.png) no-repeat center center/cover;mix-blend-mode:multiply;opacity:.89}
-.bgR{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),var(--dire) url(img/logo-cs2.jpg) 60% center/cover no-repeat;clip-path:polygon(58% 0,100% 0,100% 100%,52% 100%)}
-.hero .l,.hero .r{position:relative;z-index:1}
-.badge{display:inline-flex;align-items:center;gap:14px;background:rgba(0,0,0,.88);color:#fff;padding:8px 22px 8px 8px;border-radius:70px;font-weight:600;line-height:1.25}
-.badge img{width:76px;height:76px;object-fit:cover;border-radius:50%}
-.hero .l .badge{margin-top:34px;display:flex;width:max-content}
-.hero .l{padding:9vh 5vw 8vh;align-self:center}
-.hero h1{font-size:clamp(3.4rem,10vw,8.2rem);font-weight:800;line-height:1.02;letter-spacing:-.01em; color:#fff}
-.hero h1 span{display:block;color:#a30a0a;text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 0 15px rgba(0,0,0,0.8)}
-.hero p{max-width:34ch;margin:22px 0 28px;font-size:1.15rem; color:#fff}
-.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 26px;text-decoration:none;font-weight:600;border:2px solid var(--ink);cursor:pointer;font-size:1rem}
-.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-.hero .r{display:flex;align-items:flex-end;justify-content:center;padding:5vh 5vw 8vh}
-/* sections */
-section{padding:84px 5vw}
-.wrap{max-width:1080px;margin:auto}
-h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:28px}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
-.about p+p{margin-top:14px}
-.ph{position:relative;background:repeating-linear-gradient(45deg,#e8e8e8 0 10px,#dedede 10px 20px);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;color:#444;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.tall{aspect-ratio:4/5}
-.facts{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
-.facts b{display:block;font-size:2.2rem;line-height:1}
-.facts small{font-size:.85rem}
-.prog{background:var(--ink);color:#e8e8e8}
-.prog h2{color:#fff}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #3a3a3a}
-.lanes div{padding:28px;border-right:1px solid #3a3a3a}
-.lanes div:last-child{border:0}
-.gn{display:flex;align-items:center;gap:12px;font-size:1.8rem;color:#fff;margin:34px 0 14px}.gn:first-of-type{margin-top:0}
-.gi{width:40px;height:40px;object-fit:cover;border-radius:8px}
-.lanes h3{font-size:1.5rem;color:#e23a3a;margin-bottom:10px}
-.lanes p{font-size:.98rem}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gal .ph{aspect-ratio:16/10}
-.gal .ph:last-child{grid-column:span 2}
-.gal .ph:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:260px}
-.gal .ph:nth-child(4) img { object-position: center top; }
-.contact{background:#7d0000;color:#fff}
-.contact a{color:#fff}
-.contact .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.cgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
-form{display:grid;gap:16px}
-label{font-weight:600;display:grid;gap:6px;font-size:.95rem}
-input,textarea{font:inherit;padding:12px;border:2px solid var(--ink);background:#fff;width:100%}
-textarea{min-height:130px;resize:vertical}
-.err{color:#fff;font-weight:600;font-size:.88rem;min-height:1.2em;font-weight:400}
-#ok{display:none;padding:14px;background:var(--ink);color:#fff}
-footer{background:var(--dire);color:#fff;padding:40px 5vw}
-.fin{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.soc{display:flex;gap:12px}
-.soc a{width:46px;height:46px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:.8rem}
-.soc a:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-footer a.c{text-decoration:underline}
-@media(max-width:800px){
-#burger{display:block}
-nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--ink)}
-nav ul.open{display:flex}
-nav li a{display:block;padding:14px 5vw}
-.hero{grid-template-columns:1fr}
-.bgL{clip-path:polygon(0 0,100% 0,100% 62%,0 66%)}
-.bgL::before{background-position:94% 8%;background-size:38%}
-.bgR{clip-path:polygon(0 66%,100% 62%,100% 100%,0 100%)}
-.hero .r{min-height:300px;padding-top:0}
-.about,.cgrid,.lanes{grid-template-columns:1fr}
-.lanes div{border-right:0;border-bottom:1px solid #3a3a3a}
-.gal{grid-template-columns:1fr 1fr}
-.gal .ph:first-child{grid-column:span 2;grid-row:auto}.gal .ph:last-child{grid-column:auto}
-section{padding:56px 5vw}
+max-width:800px{
+  /* Запрещаем сайту скроллиться вбок */
+  body, html { overflow-x: hidden; }
+  
+  /* Настраиваем шапку */
+  nav { padding: 12px 15px; }
+  .logo { font-size: 1rem; }
+  #burger { display: block; font-size: 0.9rem; padding: 4px 8px; }
+  
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--ink)}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:14px 5vw}
+  
+  /* НАСТРОЙКА ГЛАВНОГО ЭКРАНА (HERO) ДЛЯ ТЕЛЕФОНА */
+  .hero{grid-template-columns:1fr; min-height: auto;}
+  
+  /* Делаем фон Доты темным на телефоне, чтобы белый текст читался */
+  .bgL { clip-path: none; background: #000; height: 100%; }
+  .bgL::before { background-size: 80%; background-position: center; opacity: 0.3; }
+  
+  /* Прячем правую картинку с CS2 на телефоне */
+  .bgR { display: none; } 
+  
+  /* Уменьшаем шрифты на телефоне */
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+  .hero p { font-size: 1rem; margin: 15px 0; }
+  .hero .l { padding: 60px 5vw; }
+  
+  /* Остальные блоки в один столбец */
+  .about,.cgrid,.lanes{grid-template-columns:1fr; gap:24px;}
+  .lanes div{border-right:0;border-bottom:1px solid #3a3a3a}
+  .lanes div:last-child { border-bottom: 0; }
+  
+  /* Портфолио на телефоне в один столбец */
+  .gal{grid-template-columns:1fr}
+  .gal .ph:first-child{grid-column:auto; grid-row:auto; aspect-ratio:16/10;}
+  .gal .ph:last-child{grid-column:auto}
+  
+  section{padding:40px 5vw}
+  .facts { gap: 15px; justify-content: space-between; }
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+prefers-reduced-motion:reduce{
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
